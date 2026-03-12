@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ReactiveProject
+  r2dbc:
+    url:
+    name: root
+    password: password

@@ -1,0 +1,14 @@
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+
+# NOTE: we are making client:register-with-eureka: false and client.fetch-registry: false
+# because we do not want to register this project as a client, this project will act as a server
+# so to stop this project to register itself as client we are making these properties false

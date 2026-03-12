@@ -1,0 +1,48 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: USERSERVICE
+            uri: lb://USERSERVICE
+            predicates:
+              - Path=/user/**
+
+          - id: HOTELSERVICE
+            uri: lb://HOTELSERVICE
+            predicates:
+              - Path=/hotel/**
+
+          - id: RATINGSERVICE
+            uri: lb://RATINGSERVICE
+            predicates:
+              - Path=/ratings/**
+
+#Here we are writing lb for LoadBalancing, that we have already configured through service registry
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    appname: API-GATEWAY
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+
+# OKTA configuration for API gateway
+
+okta:
+  oauth2:
+    issuer: https://dev-42697396.okta.com/oauth2/default
+    audience: api://default
+    client-id: 0oajkg1bz3U7uPago5d7
+    client-secret: 6JhV3LBzKqv-cpl8LQFy9U3PAeZa0oaBQF5yi4R9ZlIqT2lExkIikJd9iGX9srQP
+    scopes:
+      - openid, profile, email, offline_access

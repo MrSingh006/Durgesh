@@ -1,0 +1,15 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: CONFIG-SERVER
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/MrSingh006/microservice-config
+          clone-on-start: true
+
+#We are making clone on start True because as soon as our config server starts it will
+#clone git repository mentioned above
